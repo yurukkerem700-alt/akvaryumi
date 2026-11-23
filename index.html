@@ -505,12 +505,13 @@ sp.addEventListener('pointerdown',go);addEventListener('keydown',go,{once:true})
 </script>
 <script>
 setTimeout(function(){if(!window.__aquaOK)document.getElementById('err').style.display='grid';},15000);
-window.addEventListener('error',function(e){if(e&&e.target&&e.target.tagName==='SCRIPT'&&e.target.type==='module'&&!window.__aquaOK)document.getElementById('err').style.display='grid';},true);
+window.addEventListener('error',function(e){if(!window.__aquaOK)document.getElementById('err').style.display='grid';},true);
+window.addEventListener('unhandledrejection',function(){if(!window.__aquaOK)document.getElementById('err').style.display='grid';});
 </script>
 <script>
 /* Sürüm denetimi: version.json değişirse yeni sürüm arka planda indirilir ve ana menüde GÜNCELLE uyarısı çıkar */
 (function(){
-  var BUILD='2026.11.03-8',reg=null,ready=false,busy=false;
+  var BUILD='2026.11.23-1',reg=null,ready=false,busy=false;
   window.__BUILD=BUILD;
   function bar(){var b=document.getElementById('updBar');if(b)b.style.display='flex';ready=true;}
   function check(){
@@ -541,17 +542,15 @@ window.addEventListener('error',function(e){if(e&&e.target&&e.target.tagName==='
   addEventListener('online',check);
 })();
 </script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" crossorigin>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="./vendor/three/three.module.js" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/three/BufferGeometryUtils.js"}}</script>
 <script type="module">
 import {surveyStep,safeResume} from './expeditions.mjs';
 import {oceanRelief,OCEAN_SITES,nestMotion,deepLight} from './depths.mjs';
 import {oceanCurrent,CURRENT_GLSL,solarLight,headingDegrees,pressureBar,advectVelocity} from './ocean.mjs';
 import * as THREE from 'three';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
-window.__aquaOK=true;
-// A slow connection can recover after the initial watchdog timeout.
-document.getElementById('err').style.display='none';
+window.__aquaStarted=true;
 
 /* ================= Metinler ================= */
 const $=id=>document.getElementById(id);
@@ -9232,6 +9231,8 @@ const caveExcavation=excavateCaveCorridors();
 supportCheck(true,new THREE.Vector3());
 carveEntrances();
 buildTerrainTiles();
+window.__aquaOK=true;
+document.getElementById('err').style.display='none';
 requestAnimationFrame(loop);
 </script>
 </body>
